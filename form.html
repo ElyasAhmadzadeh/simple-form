@@ -1,23 +1,36 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- including the google fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="form.css">
     <title>form</title>
 </head>
+
 <body dir="rtl">
     <div class="main_container">
+
+
         <header class="form_header">
-            <h1 class="header_txt"></h1>
+            <h2 class="header_txt">فرم ثبت نام</h2>
         </header>
+
+
         <main class="inputs">
             <form action="#" class="main_form">
-                <input type="text" minlength="10" maxlength="50" class="user-name" name="" id="name">
+                <input type="text" minlength="10" maxlength="30" class="user-name" name="" id="name">
                 <label class="name_lable" for="name">نام کامل</label>
                 <section class="date">
                     <input placeholder="روز" min="1" max="30" class="date_day" type="number" name="" id="">
                     <input placeholder="ماه" min="1" max="12" class="date_month" type="number" name="" id="">
-                    <input placeholder="سال" min="1900" max="2025" class="date_year" type="number" name="" id="">
+                    <input placeholder="سال " min="1900" max="2025" class="date_year" type="number" name="" id="">
                 </section>
                 <section class="date_show">
 
@@ -28,12 +41,18 @@
                 <label class="pass_lable" for="pass">پسورد</label>
 
 
-                <button type="submit">
+                <button type="submit" class="submit_btn">
                     SUBMIT
                 </button>
             </form>
         </main>
+
     </div>
+
+
     <footer></footer>
 </body>
+
+<script src="form.js"></script>
+
 </html>
