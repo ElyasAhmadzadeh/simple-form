@@ -6,6 +6,7 @@ const day_input = document.querySelector(".date_day");
 const month_input = document.querySelector(".date_month");
 const year_input = document.querySelector(".date_year");
 const submit_btn = document.querySelector(".submit_btn");
+const form = document.querySelector(".main_form");
 //styles for focusing in an input
 function inputHandlerFocus(lable_className, new_lable_className) {
     const lable = document.querySelector(lable_className);
@@ -28,7 +29,7 @@ function inputHandlerUnfocus(lable_className, new_lable_className, element) {
 //showing the input date
 function dateShow() {
 
-    if (day_input.value != null && month_input.value != null && year_input.value != null) {
+    if (day_input.value != "" && month_input.value != "" && year_input.value != "") {
         date_show.textContent = `${month_input.value}/${day_input.value}/${year_input.value}`;
     }
 
@@ -110,7 +111,7 @@ function formHandler() {
     else
         year_input.classList.remove("input_wrong");
 
-    if (!pass_input.value.includes("@gmail.com") || pass_input.value == "") {
+    if (pass_input.value.trim().length < 5) {
         errorInput(pass_input, pass_lable, " (لطفا پسورد خود را به درستی وارد کنید) ");
         pass_input.focus();
     }
@@ -136,7 +137,7 @@ function errorInputRemove(input, lable, message) {
 }
 
 //events
-submit_btn.addEventListener("click", formHandler);
+form.addEventListener("submit", formHandler);
 year_input.addEventListener("change", yearHandler);
 month_input.addEventListener("change", monthHandler);
 day_input.addEventListener("change", dayHandler);
