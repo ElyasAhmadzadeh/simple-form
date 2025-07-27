@@ -15,7 +15,7 @@ body {
 
 .main_container {
     width: 500px;
-    height: 600px;
+    height: 550px;
     margin: 30px auto;
     border-radius: 10px;
     background-color: white;
@@ -55,8 +55,7 @@ main {
 .user-name {
     width: 300px;
     height: 35px;
-    margin: 40px auto 20px auto;
-    font-size: 20px;
+    margin: 30px auto 10px auto;
     padding: 5px;
     border-radius: 5px;
     border: none;
@@ -69,7 +68,8 @@ main {
 
 .user-name:focus {
     border: none;
-    box-shadow: 0 0 5px gold;
+    /* box-shadow: 0 0 5px gold; */
+    background-color: rgba(255, 215, 0, .5);
 }
 
 .user-name:hover {
@@ -82,7 +82,7 @@ main {
     height: 35px;
     font-size: 12px;
     position: relative;
-    bottom: 45px;
+    bottom: 35px;
     padding: 0 10px;
     transition: all 300ms;
 }
@@ -144,6 +144,14 @@ main {
     border-radius: 5px;
     background-color: rgba(255, 215, 0, .2);
     padding: 0 5px;
+    transition: all 300ms;
+}
+.user-email:focus{
+    border: none;
+    background-color: rgba(255, 215, 0, .5);
+}
+.user-email:hover{
+    transform: scale(1.05,1.05);
 }
 
 .email_lable {
@@ -157,4 +165,56 @@ main {
 .email_lable_focus{
     transform:translateY(30px);
     font-size: 7px;
+}
+
+.user-pass{
+    width: 250px;
+    height: 35px;
+    border: none;
+    outline: none;
+    border-bottom: 3px solid gold;
+    border-radius: 5px;
+    background-color: rgba(255, 215, 0, .2);
+    padding: 0 5px;
+    transition: all 300ms;
+}
+.user-pass:focus{
+    border: none;
+    background-color: rgba(255, 215, 0, .5);
+}
+.user-pass:hover{
+    transform: scale(1.05 , 1.05);
+}
+
+.pass_lable{
+    width: 250px;
+    height: 35px;
+    position: relative;
+    bottom: 30px;
+    right: 5px;
+    font-size: 12px;
+    transition: all 300ms;
+}
+.pass_lable_focus{
+    transform: translateY(30px);
+    font-size: 7px;
+}
+
+.submit_btn{
+    width: 150px;
+    height: 35px;
+    border: none;
+    outline: none;
+    font-size: 20px;
+    border-bottom: 4px solid rgb(218, 186, 0);
+    border-radius: 10px;
+    background-color: rgba(255, 215, 0, .5);
+    transition: background-color 300ms;
+}
+
+.submit_btn:hover{
+    background-color: rgba(255, 215, 0, .7);
+}
+.submit_btn:active{
+    border: none;
 }
