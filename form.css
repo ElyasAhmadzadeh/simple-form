@@ -121,8 +121,8 @@ main {
 }
 
 .input_wrong{
-    border: 1px solid red;
-    background-color: rgba(255 , 0 , 0 , .3);
+    border: 1px solid red !important;
+    background-color: rgba(255 , 0 , 0 , .3) !important;
 }
 
 

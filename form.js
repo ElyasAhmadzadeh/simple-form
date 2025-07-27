@@ -78,30 +78,53 @@ function formHandler() {
     console.log("clicked");
     const name_lable = document.querySelector(".name_lable");
     const email_lable = document.querySelector(".email_lable");
-
+    const pass_lable = document.querySelector(".pass_lable");
 
     if (name_input.value == "") {
         errorInput(name_input, name_lable, " (لطفا نام کامل خود را وارد کنید) ");
+        name_input.focus();
     }
     else {
         errorInputRemove(name_input, name_lable, "نام کامل");
     }
 
 
-    if (!email_input.value.includes("@gmail.com")) {
+    if (!email_input.value.includes("@gmail.com") || email_input.value == "") {
         errorInput(email_input, email_lable, " (لطفا ایمیل خود را به درستی وارد کنید) ");
+        email_input.focus();
     }
     else {
         errorInputRemove(email_input, email_lable, "ایمیل");
     }
-    
+
+    if (day_input.value == "")
+        day_input.classList.add("input_wrong");
+    else
+        day_input.classList.remove("input_wrong");
+    if (month_input.value == "")
+        month_input.classList.add("input_wrong");
+    else
+        month_input.classList.remove("input_wrong");
+    if (year_input.value == "")
+        year_input.classList.add("input_wrong");
+    else
+        year_input.classList.remove("input_wrong");
+
+    if (!pass_input.value.includes("@gmail.com") || pass_input.value == "") {
+        errorInput(pass_input, pass_lable, " (لطفا پسورد خود را به درستی وارد کنید) ");
+        pass_input.focus();
+    }
+    else {
+        errorInputRemove(pass_input, pass_lable, "پسورد");
+    }
+
+
 }
 
 
 function errorInput(input, lable, message) {
     lable.style.color = "red";
-    if(!lable.textContent.includes(message))
-    {
+    if (!lable.textContent.includes(message)) {
         lable.insertAdjacentHTML("beforeend", message);
     }
     input.classList.add("input_wrong");
