@@ -35,43 +35,44 @@ function dateShow() {
 
 }//validation for dates
 const yearHandler = (event) => {
-    const year = event.target.value;
+    const year = year_input.value;
     if (year >= 1925 && year <= 2025) {
         if (year_input.classList.contains("input_wrong"))
             year_input.classList.remove("input_wrong");
         dateShow();
-        return;
     }
-    year_input.classList.add("input_wrong");
-    if (year == "")
-        year_input.classList.remove("input_wrong");
+    else {
+        year_input.classList.add("input_wrong");
+        if (year == "")
+            year_input.classList.remove("input_wrong");
+    }
 
 }
 const monthHandler = (event) => {
-    const month = event.target.value;
+    const month = month_input.value;
     if (month >= 1 && month <= 12) {
         if (month_input.classList.contains("input_wrong"))
             month_input.classList.remove("input_wrong");
-
         dateShow();
-        return;
     }
-    month_input.classList.add("input_wrong");
-    if (month == "")
-        month_input.classList.remove("input_wrong");
+    else {
+        month_input.classList.add("input_wrong");
+        if (month == "")
+            month_input.classList.remove("input_wrong");
+    }
 }
 const dayHandler = (event) => {
-    const day = event.target.value;
+    const day = day_input.value;
     if (day >= 1 && day <= 31) {
         if (day_input.classList.contains("input_wrong"))
             day_input.classList.remove("input_wrong");
-
         dateShow();
-        return;
     }
-    day_input.classList.add("input_wrong");
-    if (day == "")
-        day_input.classList.remove("input_wrong");
+    else {
+        day_input.classList.add("input_wrong");
+        if (day == "")
+            day_input.classList.remove("input_wrong");
+    }
 }
 
 
@@ -83,46 +84,53 @@ function formHandler() {
 
     if (name_input.value == "") {
         errorInput(name_input, name_lable, " (لطفا نام کامل خود را وارد کنید) ");
-        name_input.focus();
     }
     else {
         errorInputRemove(name_input, name_lable, "نام کامل");
+        okInput(name_input, name_lable, "نام کامل");
     }
 
 
     if (!email_input.value.includes("@gmail.com") || email_input.value == "") {
         errorInput(email_input, email_lable, " (لطفا ایمیل خود را به درستی وارد کنید) ");
-        email_input.focus();
     }
     else {
         errorInputRemove(email_input, email_lable, "ایمیل");
+        okInput(email_input, email_lable, "ایمیل");
     }
 
     if (day_input.value == "")
         day_input.classList.add("input_wrong");
     else
-        day_input.classList.remove("input_wrong");
+        dayHandler();
     if (month_input.value == "")
         month_input.classList.add("input_wrong");
     else
-        month_input.classList.remove("input_wrong");
+        monthHandler();
     if (year_input.value == "")
         year_input.classList.add("input_wrong");
     else
-        year_input.classList.remove("input_wrong");
-
+        yearHandler();
     if (pass_input.value.trim().length < 5) {
         errorInput(pass_input, pass_lable, " (لطفا پسورد خود را به درستی وارد کنید) ");
-        pass_input.focus();
+        console.log("ejra1");
     }
     else {
         errorInputRemove(pass_input, pass_lable, "پسورد");
+        okInput(pass_input, pass_lable, "پسورد");
+        console.log("ejra2");
     }
 
 
 }
 
-
+function okInput(input, lable, message) {
+    lable.style.color = "green";
+    if (!lable.textContent.includes(message)) {
+        lable.insertAdjacentHTML("beforeend", message);
+    }
+     input.classList.add("input_right");
+}
 function errorInput(input, lable, message) {
     lable.style.color = "red";
     if (!lable.textContent.includes(message)) {
@@ -138,9 +146,9 @@ function errorInputRemove(input, lable, message) {
 
 //events
 form.addEventListener("submit", formHandler);
-year_input.addEventListener("change", yearHandler);
-month_input.addEventListener("change", monthHandler);
-day_input.addEventListener("change", dayHandler);
+year_input.addEventListener("input", yearHandler);
+month_input.addEventListener("input", monthHandler);
+day_input.addEventListener("input", dayHandler);
 pass_input.addEventListener("focus", function () { inputHandlerFocus(".pass_lable", "pass_lable_focus") });
 pass_input.addEventListener("blur", function () { inputHandlerUnfocus(".pass_lable", "pass_lable_focus", pass_input) });
 email_input.addEventListener("focus", function () { inputHandlerFocus(".email_lable", "email_lable_focus") });
